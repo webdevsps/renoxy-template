@@ -16,7 +16,7 @@ const Navbar = () => {
     { label: "Find a Pro", href: "#popular-services" },
     { label: "Services", href: "#all-services" },
     { label: "How It Works", href: "#how-it-works" },
-    { label: "Blog", href: "#footer" },
+    { label: "Blog", href: "#blog" },
   ];
 
   return (

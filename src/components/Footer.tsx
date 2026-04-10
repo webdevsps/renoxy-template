@@ -5,7 +5,7 @@ const Footer = () => {
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
           <div>
             <h4 className="font-serif text-xl font-bold text-primary-foreground mb-4">
-              Home<span className="text-accent">Fix</span>
+              Renosy
             </h4>
             <p className="text-sm leading-relaxed">
               Connecting homeowners with trusted local professionals since 2024.
@@ -29,7 +29,7 @@ const Footer = () => {
           ))}
         </div>
         <div className="border-t border-primary-foreground/10 pt-6 text-center text-xs">
-          © 2024 HomeFix. All rights reserved.
+          © 2024 Renosy. All rights reserved.
         </div>
       </div>
     </footer>
