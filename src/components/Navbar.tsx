@@ -1,0 +1,56 @@
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const Navbar = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const links = ["Find a Pro", "Services", "How It Works", "Blog"];
+
+  return (
+    <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
+      <div className="container mx-auto flex items-center justify-between py-5 px-4">
+        <a href="/" className="font-serif text-2xl font-bold text-primary-foreground tracking-tight">
+          Home<span className="text-accent">Fix</span>
+        </a>
+
+        <div className="hidden md:flex items-center gap-8">
+          {links.map((link) => (
+            <a key={link} href="#" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm font-medium">
+              {link}
+            </a>
+          ))}
+        </div>
+
+        <div className="hidden md:flex items-center gap-3">
+          <Button variant="ghost" className="text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10">
+            Login
+          </Button>
+          <Button className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
+            Join as a Pro
+          </Button>
+        </div>
+
+        <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden text-primary-foreground">
+          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <div className="md:hidden bg-card/95 backdrop-blur-md border-b border-border px-4 py-4 space-y-3">
+          {links.map((link) => (
+            <a key={link} href="#" className="block text-foreground py-2 text-sm font-medium">
+              {link}
+            </a>
+          ))}
+          <div className="flex gap-2 pt-2">
+            <Button variant="outline" size="sm">Login</Button>
+            <Button size="sm" className="bg-accent text-accent-foreground">Join as a Pro</Button>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+export default Navbar;
