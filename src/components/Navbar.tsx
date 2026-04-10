@@ -12,7 +12,12 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = ["Find a Pro", "Services", "How It Works", "Blog"];
+  const links = [
+    { label: "Find a Pro", href: "#popular-services" },
+    { label: "Services", href: "#all-services" },
+    { label: "How It Works", href: "#how-it-works" },
+    { label: "Blog", href: "#footer" },
+  ];
 
   return (
     <nav
@@ -30,15 +35,15 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-8">
           {links.map((link) => (
             <a
-              key={link}
-              href="#"
+              key={link.label}
+              href={link.href}
               className={`text-sm font-medium transition-colors ${
                 scrolled
                   ? "text-muted-foreground hover:text-foreground"
                   : "text-primary-foreground/80 hover:text-primary-foreground"
               }`}
             >
-              {link}
+              {link.label}
             </a>
           ))}
         </div>
@@ -70,8 +75,8 @@ const Navbar = () => {
       {mobileOpen && (
         <div className="md:hidden bg-card/95 backdrop-blur-md border-b border-border px-4 py-4 space-y-3">
           {links.map((link) => (
-            <a key={link} href="#" className="block text-foreground py-2 text-sm font-medium">
-              {link}
+            <a key={link.label} href={link.href} onClick={() => setMobileOpen(false)} className="block text-foreground py-2 text-sm font-medium">
+              {link.label}
             </a>
           ))}
           <div className="flex gap-2 pt-2">
