@@ -1,29 +1,57 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const links = ["Find a Pro", "Services", "How It Works", "Blog"];
 
   return (
-    <nav className="absolute top-0 left-0 right-0 z-50 bg-transparent">
-      <div className="container mx-auto flex items-center justify-between py-5 px-4">
-        <a href="/" className="font-serif text-2xl font-bold text-primary-foreground tracking-tight">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-card/95 backdrop-blur-md shadow-md border-b border-border"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="container mx-auto flex items-center justify-between py-4 px-4">
+        <a href="/" className={`font-serif text-2xl font-bold tracking-tight ${scrolled ? "text-foreground" : "text-primary-foreground"}`}>
           Home<span className="text-accent">Fix</span>
         </a>
 
         <div className="hidden md:flex items-center gap-8">
           {links.map((link) => (
-            <a key={link} href="#" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors text-sm font-medium">
+            <a
+              key={link}
+              href="#"
+              className={`text-sm font-medium transition-colors ${
+                scrolled
+                  ? "text-muted-foreground hover:text-foreground"
+                  : "text-primary-foreground/80 hover:text-primary-foreground"
+              }`}
+            >
               {link}
             </a>
           ))}
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <Button variant="ghost" className="text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10">
+          <Button
+            variant="ghost"
+            className={`${
+              scrolled
+                ? "text-foreground hover:bg-secondary"
+                : "text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10"
+            }`}
+          >
             Login
           </Button>
           <Button className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
@@ -31,7 +59,10 @@ const Navbar = () => {
           </Button>
         </div>
 
-        <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden text-primary-foreground">
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className={scrolled ? "md:hidden text-foreground" : "md:hidden text-primary-foreground"}
+        >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
